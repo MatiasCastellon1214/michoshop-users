@@ -93,6 +93,8 @@ If `DATABASE_URL` is set, it overrides the `POSTGRES_*` variables.
 
 ## Install and run
 
+### Local development (without Docker)
+
 ```bash
 python -m venv venv
 # Windows: venv\Scripts\activate
@@ -114,6 +116,31 @@ uvicorn app.main:app --reload
 ```
 
 Open **Swagger UI**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+### With Docker
+
+Ensure you have Docker and Docker Compose installed.
+
+1. Copy `.env.example` to `.env` (adjust if needed).
+2. Build and run:
+
+```bash
+docker-compose up --build
+```
+
+The app will be available at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+To run migrations inside the container:
+
+```bash
+docker-compose exec user-service alembic upgrade head
+```
+
+To stop:
+
+```bash
+docker-compose down
+```
 
 On startup, the app still runs `create_db_and_tables()` for convenience in development; use **Alembic** as the source of truth for schema when you collaborate or deploy.
 

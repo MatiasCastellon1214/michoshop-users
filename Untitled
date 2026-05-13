@@ -1,6 +1,0 @@
-# Configuración de la Base de Datos
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=tu_password_seguro
-POSTGRES_HOST=127.0.0.1
-POSTGRES_PORT=5432
-POSTGRES_DB=microshop_users
