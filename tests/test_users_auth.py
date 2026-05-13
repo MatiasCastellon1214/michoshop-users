@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session
 
 from app.db.config import database
-from app.models.users.User import User
+from app.models.users import User
 
 
 def _register(client: TestClient, username: str, suffix: int = 0) -> dict:
